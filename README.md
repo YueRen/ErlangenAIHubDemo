@@ -20,6 +20,12 @@ Run `uv init` in the main folder of the git repository (`ErlangenAIHubDemo` in m
 
 Add your python files to `src/erlangenaihubdemo/`.  In my case, it is `src/erlangenaihubdemo/foo.py`.
 
+```python
+def random_number_generator():
+    return 4 # chosen by fair dice roll, guaranteed to be random.
+```
+
+
 ## Step 4: Declare dependencies of your python files
 
 If your project depends on `numpy`, simply run `uv add numpy` in the main folder.  To remove an accidental dependency, run `uv remove numpy`.
