@@ -1,0 +1,38 @@
+# Demo: turning python scripts into a proper python package
+
+## Step 0.a: Get a github account (or gitlab or codeberg)
+
+## Step 0.b: Install `uv`
+
+## Step 1: Initialize the git repository
+
+Create a new git repository on github and clone it locally.  Make sure to:
+1. name it after the desired name of your package, e.g., `ErlangenAIHubDemo`.
+2. pick an appropriate license, e.g., `MIT`.
+
+## Step 2: Initialize the python project
+
+Run `uv init` in the main folder of the git repository (`ErlangenAIHubDemo` in my case).  It creates:
+- `pyproject.toml`
+- `src/erlangenaihubdemo/__init__.py`
+
+## Step 3: Add your python files
+
+Add your python files to `src/erlangenaihubdemo/`.  In my case, it is `src/erlangenaihubdemo/foo.py`.
+
+## Step 4: Declare dependencies of your python files
+
+If your project depends on `numpy`, simply run `uv add numpy` in the main folder.  To remove an accidental dependency, run `uv remove numpy`.
+
+## Step 5: Try out your package.
+
+Start python via `uv run python` in the main folder and try out the following two lines:
+
+```python
+from erlangenaihubdemo.foo import random_number_generator
+random_number_generator()
+```
+
+## Step 6: Set up CI
+
+TODO
