@@ -28,7 +28,7 @@ def random_number_generator():
 
 ## Step 4: Declare dependencies of your python files
 
-If your project depends on `numpy`, simply run `uv add numpy` in the main folder.  To remove an accidental dependency, run `uv remove numpy`.
+If your project depends on `numpy`, simply run `uv add numpy` in the main folder.  To remove an accidental dependency, run `uv remove numpy`.  This also generates a `uv.lock` file.
 
 ## Step 5: Try out your package.
 

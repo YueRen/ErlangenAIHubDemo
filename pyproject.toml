@@ -7,7 +7,9 @@ authors = [
     { name = "Yue Ren", email = "yue.ren.kl@gmail.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "numpy>=2.5.5",
+]
 
 [project.scripts]
 erlangenaihubdemo = "erlangenaihubdemo:main"
