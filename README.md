@@ -65,6 +65,28 @@ Run the tests from the main folder (the `-v` flag makes the output more verbose 
 uv run pytest -v
 ```
 
-## Step 6: Set up CI
+## Step 7: Set up CI
 
-TODO
+Create the file `.github/workflows/tests.yml`:
+
+```yaml
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.14"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: uv sync --locked --dev
+      - run: uv run pytest
+```
