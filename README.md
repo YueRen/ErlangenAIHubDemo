@@ -90,3 +90,35 @@ jobs:
       - run: uv sync --locked --dev
       - run: uv run pytest
 ```
+
+## Step 8: Set up code coverage
+
+The goals of code coverage are:
+1. Ensure current code is well tested.
+2. Ensure future changes are well tested.
+
+Code coverage requires `pytest-cov`, and checking the coverage of only the changed lines in a pull request requires `diff-cover`. Install both via
+```bash
+uv add --dev pytest-cov diff-cover
+```
+
+and incorporate it into your CI by replacing the `steps` with:
+```yaml
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0          # full history, so diff-cover can see the base branch
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: uv sync --locked --dev
+      - run: uv run pytest -v --cov=erlangenaihubdemo --cov-report=xml
+      - if: github.event_name == 'pull_request'
+        run: uv run diff-cover coverage.xml --compare-branch=origin/${{ github.base_ref }} --fail-under=100
+```
+
+Note that `--cov=erlangenaihubdemo` is required: without it `pytest-cov` measures nothing and no `coverage.xml` is written.
+
+Check the `Run uv run pytest -v --cov=erlangenaihubdemo --cov-report=xml` step in GitHub actions. On a pull request, the `diff-cover` step fails if any new or changed line is not covered by a test.
+
+To generate a local coverage report: run `uv run pytest --cov=src/erlangenaihubdemo --cov-report=html` creating a file `htmlcov/index.html`. 

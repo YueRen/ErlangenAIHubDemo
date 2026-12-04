@@ -12,8 +12,12 @@ jobs:
         python-version: ["3.14"]
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0          # full history, so diff-cover can see the base branch
       - uses: astral-sh/setup-uv@v7
         with:
           python-version: ${{ matrix.python-version }}
       - run: uv sync --locked --dev
-      - run: uv run pytest
+      - run: uv run pytest -v --cov=erlangenaihubdemo --cov-report=xml
+      - if: github.event_name == 'pull_request'
+        run: uv run diff-cover coverage.xml --compare-branch=origin/${{ github.base_ref }} --fail-under=100
