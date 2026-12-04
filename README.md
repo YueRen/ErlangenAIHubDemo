@@ -39,6 +39,32 @@ from erlangenaihubdemo.foo import random_number_generator
 random_number_generator()
 ```
 
+## Step 6: Add tests
+
+Add `pytest` as a development dependency (it won't become a dependency of your package):
+
+```
+uv add --dev pytest
+```
+
+Create a folder `tests/` in the main folder and add a file `tests/test_foo.py`:
+
+```python
+from erlangenaihubdemo.foo import random_number_generator
+
+def test_random_number_generator():
+    x = random_number_generator()
+    assert x == 4
+```
+
+**WARNING**: test files must be in the `tests` folder and start with `test_`
+
+Run the tests from the main folder (the `-v` flag makes the output more verbose and can be omitted):
+
+```
+uv run pytest -v
+```
+
 ## Step 6: Set up CI
 
 TODO
